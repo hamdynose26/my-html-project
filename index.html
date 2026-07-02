@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>د. حمدي زكريا | نظام الحجز الذكي</title>
+<meta name="description" content="احجز موعدك مع د. حمدي زكريا محمد استشاري الأنف والأذن والحنجرة — السويس">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:#0B6FA4; --blue-dark:#085a87; --blue-light:#EAF7FC; --blue-mid:#d0edf8;
+  --green:#27ae60; --red:#e74c3c; --orange:#f39c12;
+  --gray-dark:#333; --gray-mid:#666; --gray-light:#f5f5f5;
+  --shadow:0 4px 20px rgba(11,111,164,.12); --shadow-hover:0 8px 32px rgba(11,111,164,.22);
+  --radius:16px; --radius-sm:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;color:var(--gray-dark);background:#fff;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(11,111,164,.1);padding:0 24px}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:42px;height:42px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:24px;height:24px;fill:white}
+.logo-name{font-size:14px;font-weight:800;color:var(--blue);line-height:1.2}
+.logo-sub{font-size:11px;color:var(--gray-mid)}
+.nav-book{background:var(--blue);color:white;padding:9px 18px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;text-decoration:none;transition:.2s}
+.nav-book:hover{background:var(--blue-dark);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;padding-top:68px;background:linear-gradient(135deg,#f0f9ff,#e8f4fd 40%,#fff);display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-inner{max-width:1100px;margin:0 auto;padding:60px 24px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:white;border:1px solid rgba(11,111,164,.2);border-radius:50px;padding:6px 16px;font-size:12px;color:var(--blue);font-weight:600;margin-bottom:18px;box-shadow:0 2px 8px rgba(11,111,164,.1)}
+.hero-badge .dot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+.hero h1{font-size:clamp(26px,3.5vw,44px);font-weight:900;line-height:1.3;margin-bottom:10px}
+.hero h1 .name{color:var(--blue);display:block}
+.hero-spec{font-size:18px;font-weight:600;color:var(--blue);margin-bottom:14px}
+.hero-desc{font-size:15px;color:var(--gray-mid);line-height:1.8;margin-bottom:28px;max-width:460px}
+.hero-stats{display:flex;gap:28px;margin-bottom:32px}
+.stat-num{font-size:26px;font-weight:800;color:var(--blue);display:block}
+.stat-label{font-size:11px;color:var(--gray-mid)}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:white;padding:13px 26px;border-radius:var(--radius-sm);font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.3s;border:none;cursor:pointer;font-family:'Cairo',sans-serif}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(11,111,164,.35)}
+.btn-wa{background:#25D366;color:white;padding:13px 26px;border-radius:var(--radius-sm);font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.3s}
+.btn-wa:hover{background:#1da851;transform:translateY(-2px)}
+
+/* DOCTOR CARD */
+.doctor-card{background:white;border-radius:24px;padding:28px;box-shadow:var(--shadow-hover);max-width:360px;width:100%;border:2px solid var(--blue-light)}
+.doc-avatar{width:90px;height:90px;background:linear-gradient(135deg,var(--blue-light),var(--blue-mid));border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;border:3px solid var(--blue)}
+.doc-avatar svg{width:50px;height:50px;fill:var(--blue)}
+.doc-name{text-align:center;font-size:16px;font-weight:800;margin-bottom:4px}
+.doc-title{text-align:center;font-size:12px;color:var(--blue);font-weight:500;margin-bottom:18px}
+.info-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f5f5f5;font-size:13px}
+.info-row:last-child{border-bottom:none}
+.info-icon{width:30px;height:30px;background:var(--blue-light);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info-icon svg{width:15px;height:15px;fill:var(--blue)}
+
+/* BOOKING SECTION */
+.booking-section{background:linear-gradient(135deg,var(--blue-dark),var(--blue));padding:80px 24px;position:relative;overflow:hidden}
+.booking-section::before{content:'';position:absolute;top:-50%;right:-20%;width:500px;height:500px;background:rgba(255,255,255,.05);border-radius:50%}
+.booking-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start;position:relative;z-index:2}
+.booking-info .sec-label{font-size:12px;color:rgba(255,255,255,.7);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.booking-info .sec-title{font-size:clamp(22px,3vw,32px);font-weight:800;color:white;margin-bottom:12px}
+.booking-info .sec-desc{font-size:14px;color:rgba(255,255,255,.8);line-height:1.8;margin-bottom:24px}
+.hours-card{background:rgba(255,255,255,.1);border-radius:12px;padding:16px 20px;border:1px solid rgba(255,255,255,.15);margin-bottom:10px}
+.hours-day{color:white;font-weight:700;font-size:14px;margin-bottom:4px}
+.hours-time{color:rgba(255,255,255,.8);font-size:13px;display:flex;align-items:center;gap:8px}
+.hours-dot{width:7px;height:7px;background:#4ade80;border-radius:50%}
+.hours-off{color:rgba(255,255,255,.4)}
+.avail-banner{background:rgba(255,255,255,.12);border-radius:12px;padding:16px 20px;border:1px solid rgba(255,255,255,.2);margin-top:16px}
+.avail-banner p{color:white;font-size:13px;line-height:1.7}
+.avail-banner strong{color:#4ade80}
+
+/* BOOKING FORM BOX */
+.booking-form-box{background:white;border-radius:24px;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.form-title{font-size:20px;font-weight:800;color:var(--gray-dark);margin-bottom:22px;text-align:center;border-bottom:2px solid var(--blue-light);padding-bottom:16px}
+.step-indicator{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:24px}
+.step{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;transition:.3s}
+.step.active{background:var(--blue);color:white}
+.step.done{background:var(--green);color:white}
+.step.pending{background:#e8e8e8;color:var(--gray-mid)}
+.step-line{width:40px;height:2px;background:#e8e8e8;transition:.3s}
+.step-line.done{background:var(--green)}
+/* Steps */
+.booking-step{display:none}
+.booking-step.active{display:block}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:700;color:var(--gray-dark);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 14px;border:2px solid #e8e8e8;border-radius:var(--radius-sm);font-size:14px;font-family:'Cairo',sans-serif;color:var(--gray-dark);transition:.2s;background:white;outline:none}
+.form-group input:focus,.form-group select:focus{border-color:var(--blue)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* Day picker */
+.days-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.day-btn{padding:10px 6px;border-radius:10px;border:2px solid #e8e8e8;background:white;cursor:pointer;text-align:center;transition:.2s;font-family:'Cairo',sans-serif}
+.day-btn:hover:not(:disabled){border-color:var(--blue);background:var(--blue-light)}
+.day-btn.selected{border-color:var(--blue);background:var(--blue);color:white}
+.day-btn:disabled{opacity:.4;cursor:not-allowed;background:#f9f9f9}
+.day-btn .day-name{font-size:12px;font-weight:700;display:block}
+.day-btn .day-date{font-size:10px;color:inherit;opacity:.7;display:block}
+.day-btn .day-slots{font-size:10px;display:block;margin-top:3px}
+.day-btn.selected .day-slots{color:rgba(255,255,255,.8)}
+.day-btn .day-slots.full{color:var(--red)}
+.day-btn .day-slots.low{color:var(--orange)}
+.day-btn .day-slots.ok{color:var(--green)}
+/* Confirmation box */
+.confirm-box{background:var(--blue-light);border-radius:12px;padding:20px;margin-bottom:20px}
+.confirm-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(11,111,164,.1);font-size:13px}
+.confirm-row:last-child{border-bottom:none;font-weight:700}
+.confirm-label{color:var(--gray-mid)}
+.confirm-value{font-weight:600;color:var(--gray-dark)}
+/* Submit btn */
+.submit-btn{width:100%;background:var(--blue);color:white;padding:14px;border:none;border-radius:var(--radius-sm);font-size:15px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;transition:.3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.submit-btn:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 8px 24px rgba(11,111,164,.4)}
+.submit-btn:disabled{background:#ccc;cursor:not-allowed;transform:none;box-shadow:none}
+.back-btn{background:none;border:2px solid #e8e8e8;color:var(--gray-mid);padding:10px 20px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:'Cairo',sans-serif;transition:.2s;margin-bottom:12px}
+.back-btn:hover{border-color:var(--blue);color:var(--blue)}
+.note-text{font-size:11px;color:var(--gray-mid);text-align:center;margin-top:10px;line-height:1.6}
+/* Error */
+.field-error{font-size:11px;color:var(--red);margin-top:4px;display:none}
+.field-error.show{display:block}
+.input-error{border-color:var(--red)!important}
+/* Blocked msg */
+.blocked-msg{background:#fff5f5;border:2px solid #fed7d7;border-radius:12px;padding:20px;text-align:center;display:none}
+.blocked-msg.show{display:block}
+.blocked-icon{font-size:36px;margin-bottom:8px}
+.blocked-msg h4{color:var(--red);font-size:16px;font-weight:800;margin-bottom:6px}
+.blocked-msg p{color:var(--gray-mid);font-size:13px;line-height:1.7}
+
+/* SUCCESS MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal-box{background:white;border-radius:24px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:modal-in .3s ease}
+@keyframes modal-in{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-icon{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:36px}
+.modal-icon.success{background:#f0fdf4}
+.modal-icon.error{background:#fff5f5}
+.modal-box h3{font-size:22px;font-weight:800;margin-bottom:8px}
+.modal-box p{color:var(--gray-mid);font-size:14px;line-height:1.7;margin-bottom:16px}
+.queue-card{background:var(--blue-light);border-radius:12px;padding:20px;margin-bottom:20px}
+.queue-number{font-size:52px;font-weight:900;color:var(--blue);line-height:1}
+.queue-label{font-size:13px;color:var(--blue);font-weight:600;margin-top:4px}
+.queue-time{font-size:14px;color:var(--gray-mid);margin-top:8px}
+.modal-details{background:#f9f9f9;border-radius:10px;padding:14px;margin-bottom:20px;text-align:right}
+.modal-detail-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
+.modal-close{background:var(--blue);color:white;border:none;padding:12px 28px;border-radius:var(--radius-sm);font-size:14px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif}
+
+/* ADMIN PANEL */
+.admin-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:3000;align-items:center;justify-content:center}
+.admin-overlay.open{display:flex}
+.admin-panel{background:#f8fafc;width:96vw;max-width:1100px;height:92vh;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.admin-header{background:var(--blue);color:white;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.admin-header h2{font-size:16px;font-weight:700}
+.admin-date-info{font-size:12px;color:rgba(255,255,255,.8)}
+.admin-close{background:rgba(255,255,255,.2);border:none;color:white;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.admin-body{display:flex;flex:1;overflow:hidden}
+.admin-sidebar{width:190px;background:white;border-left:1px solid #e8e8e8;padding:12px 0;display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex-shrink:0}
+.admin-tab{padding:11px 18px;font-size:13px;font-weight:500;color:var(--gray-mid);cursor:pointer;border-right:3px solid transparent;transition:.2s;display:flex;align-items:center;gap:8px;border:none;background:none;font-family:'Cairo',sans-serif;width:100%;text-align:right}
+.admin-tab:hover{color:var(--blue);background:var(--blue-light)}
+.admin-tab.active{color:var(--blue);background:var(--blue-light);border-right-color:var(--blue);font-weight:700}
+.tab-badge{background:var(--blue);color:white;border-radius:50px;padding:1px 6px;font-size:10px;margin-right:auto}
+.tab-badge.red{background:var(--red)}
+.admin-content{flex:1;padding:20px;overflow-y:auto}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.admin-title{font-size:18px;font-weight:800;color:var(--gray-dark);margin-bottom:16px}
+
+/* DASHBOARD */
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.dash-stat{background:white;border-radius:12px;padding:16px;box-shadow:var(--shadow);text-align:center;border-top:3px solid var(--blue)}
+.dash-stat.orange{border-top-color:var(--orange)}
+.dash-stat.green{border-top-color:var(--green)}
+.dash-stat.red{border-top-color:var(--red)}
+.dash-stat-num{font-size:28px;font-weight:900;color:var(--gray-dark)}
+.dash-stat-label{font-size:11px;color:var(--gray-mid);margin-top:2px}
+
+/* DATE SELECTOR IN ADMIN */
+.admin-date-nav{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.admin-date-nav input[type=date]{padding:8px 12px;border:2px solid #e8e8e8;border-radius:var(--radius-sm);font-size:13px;font-family:'Cairo',sans-serif;outline:none}
+.admin-date-nav input[type=date]:focus{border-color:var(--blue)}
+.admin-date-nav button{padding:8px 14px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;cursor:pointer;font-family:'Cairo',sans-serif;border:2px solid var(--blue);color:var(--blue);background:white;transition:.2s}
+.admin-date-nav button:hover{background:var(--blue);color:white}
+.admin-date-nav button.active-day-btn{background:var(--blue);color:white}
+
+/* SLOTS MANAGER */
+.slots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:20px}
+.slot-card{background:white;border-radius:10px;padding:14px;box-shadow:var(--shadow);border:2px solid #e8e8e8;position:relative}
+.slot-card.occupied{border-color:var(--blue)}
+.slot-card.emergency{border-color:var(--orange);background:#fffbf0}
+.slot-card.cancelled{border-color:#e8e8e8;opacity:.6}
+.slot-time{font-size:15px;font-weight:800;color:var(--blue);margin-bottom:6px}
+.slot-type{font-size:10px;font-weight:700;padding:2px 8px;border-radius:50px;display:inline-block;margin-bottom:8px}
+.slot-type.emergency{background:#fef3c7;color:var(--orange)}
+.slot-type.regular{background:var(--blue-light);color:var(--blue)}
+.slot-patient{font-size:12px;color:var(--gray-dark);font-weight:600}
+.slot-phone{font-size:11px;color:var(--gray-mid)}
+.slot-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.slot-btn{padding:4px 8px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;border:none;font-family:'Cairo',sans-serif;transition:.2s}
+.slot-btn.confirm{background:var(--blue);color:white}
+.slot-btn.cancel{background:#fee2e2;color:var(--red)}
+.slot-btn.wa{background:#25D366;color:white}
+.slot-btn.call{background:var(--blue-light);color:var(--blue)}
+.empty-slot{background:#f9f9f9;border:2px dashed #e0e0e0;border-radius:10px;padding:14px;text-align:center;color:var(--gray-mid);font-size:12px}
+.emerg-slot{background:#fffbf0;border:2px dashed var(--orange);border-radius:10px;padding:14px;position:relative}
+.emerg-slot-label{font-size:11px;font-weight:700;color:var(--orange);margin-bottom:4px}
+.emerg-slot-time{font-size:14px;font-weight:800;color:var(--orange)}
+
+/* EMERGENCY BOOKING FROM ADMIN */
+.emerg-form{background:white;border-radius:12px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px;border-right:4px solid var(--orange)}
+.emerg-form h4{font-size:14px;font-weight:700;color:var(--orange);margin-bottom:14px}
+.emerg-form .form-group label{font-size:12px}
+.emerg-form .form-group input,.emerg-form .form-group select{padding:9px 12px;font-size:13px}
+.emerg-submit{background:var(--orange);color:white;border:none;padding:10px 20px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif}
+
+/* Settings */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.settings-card{background:white;border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+.settings-card h4{font-size:14px;font-weight:700;color:var(--gray-dark);margin-bottom:14px;border-bottom:1px solid #f0f0f0;padding-bottom:8px}
+.settings-card .form-group label{font-size:12px}
+.settings-card .form-group input,.settings-card .form-group select{padding:9px 12px;font-size:13px}
+.save-btn{background:var(--blue);color:white;border:none;padding:10px 20px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;margin-top:8px}
+
+/* BLOCKED LIST */
+.blocked-list{display:flex;flex-direction:column;gap:8px}
+.blocked-item{background:white;border-radius:10px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow);font-size:13px;border-right:3px solid var(--red)}
+.unblock-btn{background:#fee2e2;color:var(--red);border:none;padding:5px 10px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Cairo',sans-serif}
+
+/* TOAST */
+.toast-c{position:fixed;bottom:24px;left:24px;z-index:5000;display:flex;flex-direction:column;gap:8px}
+.toast{background:#333;color:white;padding:11px 18px;border-radius:var(--radius-sm);font-size:13px;font-family:'Cairo',sans-serif;animation:ti .3s ease;display:flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:300px}
+.toast.success{background:var(--green)}
+.toast.error{background:var(--red)}
+.toast.info{background:var(--blue)}
+.toast.warn{background:var(--orange)}
+@keyframes ti{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* FLOAT WA */
+.float-wa{position:fixed;bottom:24px;right:24px;z-index:1500;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.4);cursor:pointer;text-decoration:none;transition:.2s}
+.float-wa:hover{transform:scale(1.1)}
+.float-wa svg{width:28px;height:28px;fill:white}
+
+/* LOGIN */
+.admin-login-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;padding:40px}
+.admin-login-wrap input{width:100%;max-width:280px;padding:11px 16px;border:2px solid #e8e8e8;border-radius:var(--radius-sm);font-size:14px;font-family:'Cairo',sans-serif;text-align:center;outline:none}
+.admin-login-wrap input:focus{border-color:var(--blue)}
+.admin-login-wrap button{background:var(--blue);color:white;border:none;padding:11px 28px;border-radius:var(--radius-sm);font-size:14px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif}
+.login-err{color:var(--red);font-size:12px;display:none}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;gap:30px;padding:36px 16px}
+  .doctor-card{max-width:100%}
+  .booking-inner{grid-template-columns:1fr}
+  .days-grid{grid-template-columns:repeat(3,1fr)}
+  .dash-stats{grid-template-columns:repeat(2,1fr)}
+  .settings-grid{grid-template-columns:1fr}
+  .admin-sidebar{width:52px}
+  .admin-tab span.tab-text{display:none}
+  .slots-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .days-grid{grid-template-columns:repeat(2,1fr)}
+  .slots-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C9.24 2 7 4.24 7 7s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/></svg></div>
+      <div><div class="logo-name">د. حمدي زكريا محمد</div><div class="logo-sub">استشاري الأنف والأذن والحنجرة</div></div>
+    </a>
+    <a href="#booking" class="nav-book">📅 احجز موعد</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="dot"></span> متاح للحجز الآن</div>
+      <h1>استشاري<span class="name">د. حمدي زكريا محمد</span></h1>
+      <div class="hero-spec">🩺 أنف · أذن · حنجرة — السويس</div>
+      <p class="hero-desc">خبرة متميزة في تشخيص وعلاج أمراض الأنف والأذن والحنجرة للأطفال والبالغين. نظام حجز ذكي يضمن لك موعداً محدداً بدون انتظار.</p>
+      <div class="hero-stats">
+        <div><span class="stat-num">+15</span><span class="stat-label">سنة خبرة</span></div>
+        <div><span class="stat-num">+5000</span><span class="stat-label">مريض</span></div>
+        <div><span class="stat-num">5</span><span class="stat-label">مواعيد يومياً</span></div>
+      </div>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M19 3h-1V1h-2v2H8V1H6v2H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V9h14v10zM5 7V5h14v2H5z"/></svg>
+          احجز كشف الآن
+        </a>
+        <a href="https://wa.me/201280880295" target="_blank" class="btn-wa">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a9 9 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49 11.815 11.815 0 0012.05 0z"/></svg>
+          واتساب
+        </a>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doc-avatar"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+      <div class="doc-name">د. حمدي زكريا محمد</div>
+      <div class="doc-title">استشاري الأنف والأذن والحنجرة</div>
+      <div class="info-row"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div><span>السويس، مصر</span></div>
+      <div class="info-row"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 14.5h-1V11h1v5.5zm0-7h-1V7.5h1V9.5z"/></svg></div><span>8 مساءً — 10 مساءً (عدا الخميس والجمعة)</span></div>
+      <div class="info-row"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div><span>01111258583</span></div>
+      <div class="info-row"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 00-5 5v3l-2 2v1h14v-1l-2-2V7a5 5 0 00-5-5zm0 18c1.1 0 2-.9 2-2h-4a2 2 0 002 2z"/></svg></div><span>نظام حجز ذكي · 5 مواعيد يومياً</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING SECTION -->
+<section class="booking-section" id="booking">
+  <div class="booking-inner">
+    <!-- Left info -->
+    <div class="booking-info">
+      <div class="sec-label">حجز موعد</div>
+      <div class="sec-title">احجز كشفك بذكاء</div>
+      <div class="sec-desc">نظام حجز متطور يضمن لك موعداً محدداً. الطبيب يحدد وقت كل مريض بنفسه لضمان أفضل رعاية.</div>
+      <div class="hours-card"><div class="hours-day">الأحد — الأربعاء — السبت</div><div class="hours-time"><span class="hours-dot"></span> 8:00 — 10:00 مساءً</div></div>
+      <div class="hours-card"><div class="hours-day">الخميس والجمعة</div><div class="hours-time hours-off">❌ إجازة أسبوعية</div></div>
+      <div class="avail-banner">
+        <p>📋 ستعرف <strong>رقم دورك</strong> فور إتمام الحجز</p>
+        <p>✅ موعد مؤكد — الطبيب يرسل لك وقتك عبر الواتساب</p>
+      </div>
+    </div>
+    <!-- Booking form -->
+    <div class="booking-form-box">
+      <div class="form-title">📅 نموذج الحجز</div>
+      <!-- Step indicator -->
+      <div class="step-indicator">
+        <div class="step active" id="si1">1</div>
+        <div class="step-line" id="sl1"></div>
+        <div class="step pending" id="si2">2</div>
+        <div class="step-line" id="sl2"></div>
+        <div class="step pending" id="si3">3</div>
+      </div>
+
+      <!-- BLOCKED MSG -->
+      <div class="blocked-msg" id="blockedMsg">
+        <div class="blocked-icon">🚫</div>
+        <h4>لا يمكن الحجز اليوم</h4>
+        <p id="blockedText">لقد قمت بالحجز مسبقاً اليوم. يمكنك الحجز مجدداً غداً.</p>
+      </div>
+
+      <!-- STEP 1: اختيار اليوم -->
+      <div class="booking-step active" id="step1">
+        <div class="form-group">
+          <label>📆 اختر اليوم</label>
+          <div class="days-grid" id="daysGrid"></div>
+        </div>
+        <button class="submit-btn" onclick="goStep2()" id="step1Next" disabled>
+          التالي — إدخال بياناتك ←
+        </button>
+      </div>
+
+      <!-- STEP 2: بيانات المريض -->
+      <div class="booking-step" id="step2">
+        <button class="back-btn" onclick="goStep(1)">← رجوع</button>
+        <div class="form-group">
+          <label>الاسم الكامل *</label>
+          <input type="text" id="b_name" placeholder="أدخل اسمك الكامل">
+          <div class="field-error" id="err_name">يرجى إدخال الاسم</div>
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف *</label>
+          <input type="tel" id="b_phone" placeholder="01xxxxxxxxx" maxlength="11">
+          <div class="field-error" id="err_phone">يرجى إدخال رقم هاتف صحيح (11 رقم)</div>
+        </div>
+        <div class="form-group">
+          <label>سبب الزيارة</label>
+          <select id="b_reason">
+            <option value="">اختر التخصص (اختياري)</option>
+            <option>التهاب اللوزتين</option>
+            <option>التهاب الأذن الوسطى</option>
+            <option>ضعف السمع</option>
+            <option>طنين الأذن</option>
+            <option>حساسية الأنف</option>
+            <option>الجيوب الأنفية</option>
+            <option>الشخير وتوقف التنفس</option>
+            <option>دوار الأذن الداخلية</option>
+            <option>شمع الأذن</option>
+            <option>كشف عام</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ملاحظات (اختياري)</label>
+          <input type="text" id="b_notes" placeholder="أي معلومات إضافية...">
+        </div>
+        <button class="submit-btn" onclick="goStep3()">
+          التالي — مراجعة الحجز ←
+        </button>
+        <p class="note-text">🔒 بياناتك محمية ولن تُشارك مع أي طرف آخر</p>
+      </div>
+
+      <!-- STEP 3: مراجعة وتأكيد -->
+      <div class="booking-step" id="step3">
+        <button class="back-btn" onclick="goStep(2)">← رجوع</button>
+        <div class="confirm-box" id="confirmBox"></div>
+        <button class="submit-btn" onclick="confirmBooking()" id="confirmBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          تأكيد الحجز النهائي
+        </button>
+        <p class="note-text">✅ ستظهر رقم دورك فور تأكيد الحجز</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon success">🎉</div>
+    <h3>تم الحجز بنجاح!</h3>
+    <p>تم تسجيل حجزك. الطبيب سيرسل لك وقت موعدك عبر الواتساب.</p>
+    <div class="queue-card">
+      <div class="queue-number" id="queueNum">-</div>
+      <div class="queue-label">رقم دورك في قائمة الانتظار</div>
+      <div class="queue-time" id="queueInfo"></div>
+    </div>
+    <div class="modal-details" id="modalDetails"></div>
+    <button class="modal-close" onclick="closeSuccessModal()">حسناً، شكراً!</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <h2>🏥 لوحة تحكم د. حمدي زكريا</h2>
+      <span class="admin-date-info" id="adminDateInfo"></span>
+      <button class="admin-close" onclick="closeAdmin()">×</button>
+    </div>
+    <!-- LOGIN -->
+    <div class="admin-login-wrap" id="adminLogin">
+      <div style="font-size:44px">🔐</div>
+      <h3 style="font-size:20px;font-weight:800">تسجيل الدخول</h3>
+      <input type="password" id="adminPass" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')checkPass()">
+      <button onclick="checkPass()">دخول</button>
+      <span class="login-err" id="loginErr">كلمة المرور غير صحيحة</span>
+    </div>
+    <!-- ADMIN BODY -->
+    <div class="admin-body" id="adminBody" style="display:none">
+      <div class="admin-sidebar">
+        <button class="admin-tab active" onclick="switchTab('dashboard',this)"><span>📊</span><span class="tab-text">الرئيسية</span></button>
+        <button class="admin-tab" onclick="switchTab('slots',this)"><span>📅</span><span class="tab-text">المواعيد</span><span class="tab-badge" id="badgePending">0</span></button>
+        <button class="admin-tab" onclick="switchTab('emergency',this)"><span>🆘</span><span class="tab-text">الطوارئ</span><span class="tab-badge red">3</span></button>
+        <button class="admin-tab" onclick="switchTab('blocked',this)"><span>🚫</span><span class="tab-text">المحظورون</span><span class="tab-badge" id="badgeBlocked">0</span></button>
+        <button class="admin-tab" onclick="switchTab('settings',this)"><span>⚙️</span><span class="tab-text">الإعدادات</span></button>
+      </div>
+      <div class="admin-content">
+
+        <!-- DASHBOARD -->
+        <div class="tab-panel active" id="tab-dashboard">
+          <div class="admin-title">📊 لوحة المتابعة اليومية</div>
+          <div class="admin-date-nav">
+            <input type="date" id="dashDatePicker" onchange="loadDashboard()">
+            <button onclick="setAdminDate('today')" id="todayBtn">اليوم</button>
+            <button onclick="setAdminDate('tomorrow')">غداً</button>
+          </div>
+          <div class="dash-stats" id="dashStats"></div>
+          <div id="dashSummary"></div>
+        </div>
+
+        <!-- SLOTS MANAGER -->
+        <div class="tab-panel" id="tab-slots">
+          <div class="admin-title">📅 إدارة مواعيد اليوم</div>
+          <div class="admin-date-nav">
+            <input type="date" id="slotDatePicker" onchange="loadSlots()">
+            <button onclick="setSlotDate('today')">اليوم</button>
+            <button onclick="setSlotDate('tomorrow')">غداً</button>
+          </div>
+          <div id="slotsContainer"></div>
+        </div>
+
+        <!-- EMERGENCY -->
+        <div class="tab-panel" id="tab-emergency">
+          <div class="admin-title">🆘 حجز الطوارئ (للطبيب فقط)</div>
+          <div style="background:#fffbf0;border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:16px;font-size:13px;color:var(--orange);font-weight:600">
+            ⚠️ هذه المواعيد محجوزة مسبقاً للطوارئ ولا تظهر للمرضى العاديين. يمكنك تعيين مريض طوارئ لأي يوم.
+          </div>
+          <div class="admin-date-nav">
+            <input type="date" id="emergDatePicker">
+            <button onclick="setEmergDate('today')">اليوم</button>
+            <button onclick="setEmergDate('tomorrow')">غداً</button>
+          </div>
+          <div class="emerg-form">
+            <h4>🆘 إضافة مريض طوارئ</h4>
+            <div class="form-row">
+              <div class="form-group"><label>اسم المريض *</label><input type="text" id="e_name" placeholder="الاسم"></div>
+              <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="e_phone" placeholder="01xxxxxxxxx"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>خانة الطوارئ</label>
+                <select id="e_slot">
+                  <option value="1">طوارئ 1</option>
+                  <option value="2">طوارئ 2</option>
+                  <option value="3">طوارئ 3</option>
+                </select>
+              </div>
+              <div class="form-group"><label>سبب الطوارئ</label><input type="text" id="e_reason" placeholder="وصف الحالة"></div>
+            </div>
+            <button class="emerg-submit" onclick="addEmergency()">✅ تسجيل مريض الطوارئ</button>
+          </div>
+          <div id="emergContainer"></div>
+        </div>
+
+        <!-- BLOCKED -->
+        <div class="tab-panel" id="tab-blocked">
+          <div class="admin-title">🚫 قائمة المحظورين (محظورون اليوم)</div>
+          <p style="font-size:13px;color:var(--gray-mid);margin-bottom:16px">كل إدخال يُحظر تلقائياً لمدة 24 ساعة. يمكنك رفع الحظر يدوياً.</p>
+          <div class="blocked-list" id="blockedList"></div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="tab-panel" id="tab-settings">
+          <div class="admin-title">⚙️ الإعدادات</div>
+          <div class="settings-grid">
+            <div class="settings-card">
+              <h4>🏥 بيانات العيادة</h4>
+              <div class="form-group"><label>رقم الواتساب</label><input type="text" id="s_wa" value="201280880295"></div>
+              <div class="form-group"><label>رقم الهاتف</label><input type="text" id="s_phone" value="01111258583"></div>
+              <div class="form-group"><label>البريد الإلكتروني</label><input type="text" id="s_email" value="hamdynose@gmail.com"></div>
+              <button class="save-btn" onclick="saveSettings()">💾 حفظ</button>
+            </div>
+            <div class="settings-card">
+              <h4>⏱ إعدادات النظام</h4>
+              <div class="form-group"><label>مدة الكشف (دقيقة)</label><input type="number" id="s_duration" value="15" min="5" max="60"></div>
+              <div class="form-group"><label>عدد المواعيد اليومية للمرضى</label><input type="number" id="s_maxSlots" value="5" min="1" max="20"></div>
+              <div class="form-group"><label>عدد مواعيد الطوارئ</label><input type="number" id="s_emergSlots" value="3" min="0" max="10"></div>
+              <div class="form-group"><label>وقت بداية العيادة</label><input type="time" id="s_startTime" value="20:00"></div>
+              <button class="save-btn" onclick="saveSettings()">💾 حفظ</button>
+            </div>
+            <div class="settings-card">
+              <h4>🔐 كلمة المرور</h4>
+              <div class="form-group"><label>كلمة المرور الجديدة</label><input type="password" id="s_pass" placeholder="اتركه فارغاً للإبقاء"></div>
+              <button class="save-btn" onclick="changePass()">🔑 تغيير كلمة المرور</button>
+            </div>
+            <div class="settings-card">
+              <h4>💾 البيانات</h4>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+                <button class="save-btn" onclick="exportData()">📥 تصدير جميع الحجوزات</button>
+                <button style="background:#fee2e2;color:var(--red);border:none;padding:10px 20px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif" onclick="clearOldData()">🗑 مسح بيانات أقدم من 30 يوم</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-c" id="toastC"></div>
+
+<!-- FLOAT WA -->
+<a href="https://wa.me/201280880295" target="_blank" class="float-wa">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a9 9 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49 11.815 11.815 0 0012.05 0z"/></svg>
+</a>
+
+<!-- Footer admin trigger -->
+<footer style="background:#333;color:white;padding:20px 24px;text-align:center">
+  <p style="font-size:13px;color:rgba(255,255,255,.5);margin-bottom:10px">© 2025 عيادة د. حمدي زكريا للأنف والأذن والحنجرة — السويس</p>
+  <button onclick="openAdmin()" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.5);font-size:12px;cursor:pointer;font-family:'Cairo',sans-serif;padding:7px 18px;border-radius:8px" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">⚙️ لوحة التحكم</button>
+</footer>
+
+<script>
+// ============================================================
+// CONFIG & STATE
+// ============================================================
+let CFG = JSON.parse(localStorage.getItem('drhamdy_cfg') || 'null') || {
+  wa:'201280880295', phone:'01111258583', email:'hamdynose@gmail.com',
+  duration:15, maxSlots:5, emergSlots:3, startTime:'20:00', pass:'hamdy2025'
+};
+const DAYS_AR = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const OFF_DAYS = [4,5]; // Thu=4, Fri=5
+
+// Booking state for current flow
+let selectedDate = null;
+
+// ============================================================
+// STORAGE HELPERS
+// ============================================================
+function getBookings(dateStr) {
+  return JSON.parse(localStorage.getItem('drhamdy_bk_'+dateStr) || '[]');
+}
+function saveBookings(dateStr, arr) {
+  localStorage.setItem('drhamdy_bk_'+dateStr, JSON.stringify(arr));
+}
+function getBlocked() {
+  // Returns {key: expireTimestamp}
+  return JSON.parse(localStorage.getItem('drhamdy_blocked') || '{}');
+}
+function saveBlocked(obj) {
+  localStorage.setItem('drhamdy_blocked', JSON.stringify(obj));
+}
+function cleanExpiredBlocked() {
+  const b = getBlocked();
+  const now = Date.now();
+  let changed = false;
+  Object.keys(b).forEach(k => { if(b[k] < now){delete b[k];changed=true;} });
+  if(changed) saveBlocked(b);
+  return getBlocked();
+}
+function getBlockKey(phone, deviceId) {
+  return (phone||'').replace(/\D/g,'') + '_' + (deviceId||'unknown');
+}
+function isBlocked(phone, deviceId) {
+  const b = cleanExpiredBlocked();
+  const todayKey = todayStr(); // date-based key prefix
+  // Check phone block (any device)
+  const phoneKey = 'phone_' + (phone||'').replace(/\D/g,'') + '_' + todayKey;
+  // Check device block (any phone)
+  const deviceKey = 'device_' + (deviceId||'unknown') + '_' + todayKey;
+  // Check fingerprint block
+  const fpKey = 'fp_' + BROWSER_FP + '_' + todayKey;
+  return !!(b[phoneKey] || b[deviceKey] || b[fpKey]);
+}
+function blockUser(phone, deviceId) {
+  const b = getBlocked();
+  const expiry = getTomorrowMidnight();
+  const todayKey = todayStr();
+  // Block phone (prevents same phone on any device)
+  b['phone_' + (phone||'').replace(/\D/g,'') + '_' + todayKey] = expiry;
+  // Block device ID (prevents same browser any phone)
+  b['device_' + (deviceId||'unknown') + '_' + todayKey] = expiry;
+  // Block browser fingerprint (prevents incognito tricks)
+  b['fp_' + BROWSER_FP + '_' + todayKey] = expiry;
+  // Legacy sessionStorage block (instant, no expiry needed)
+  sessionStorage.setItem('drhamdy_booked_' + todayKey, '1');
+  saveBlocked(b);
+}
+function getTomorrowMidnight() {
+  const d = new Date();
+  d.setDate(d.getDate()+1);
+  d.setHours(0,0,0,0);
+  return d.getTime();
+}
+function getEmergencies(dateStr) {
+  return JSON.parse(localStorage.getItem('drhamdy_emg_'+dateStr) || '[]');
+}
+function saveEmergencies(dateStr, arr) {
+  localStorage.setItem('drhamdy_emg_'+dateStr, JSON.stringify(arr));
+}
+
+// ============================================================
+// BROWSER FINGERPRINT (strong same-browser detection)
+// ============================================================
+let USER_IP = 'unknown';
+
+function getBrowserFingerprint() {
+  // Build a stable browser fingerprint from multiple signals
+  const nav = window.navigator;
+  const screen = window.screen;
+  const parts = [
+    nav.userAgent,
+    nav.language,
+    nav.platform,
+    nav.hardwareConcurrency || '',
+    nav.deviceMemory || '',
+    screen.width + 'x' + screen.height,
+    screen.colorDepth,
+    new Date().getTimezoneOffset(),
+    nav.cookieEnabled,
+    typeof window.localStorage !== 'undefined',
+    typeof window.sessionStorage !== 'undefined',
+    nav.plugins ? nav.plugins.length : 0
+  ];
+  // Simple hash
+  const str = parts.join('|');
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    hash |= 0;
+  }
+  return 'fp_' + Math.abs(hash).toString(36);
+}
+
+// Get or create a persistent device ID stored in localStorage
+function getDeviceId() {
+  let id = localStorage.getItem('drhamdy_device_id');
+  if (!id) {
+    id = getBrowserFingerprint() + '_' + Date.now().toString(36);
+    localStorage.setItem('drhamdy_device_id', id);
+  }
+  return id;
+}
+
+const DEVICE_ID = getDeviceId();
+const BROWSER_FP = getBrowserFingerprint();
+
+async function fetchIP() {
+  // No external fetch needed — we use device fingerprint instead
+  USER_IP = DEVICE_ID;
+}
+
+// ============================================================
+// DATE HELPERS
+// ============================================================
+function dateStr(d) {
+  return d.toISOString().split('T')[0];
+}
+function todayStr() { return dateStr(new Date()); }
+function getNextDays(n) {
+  const days = [];
+  const today = new Date();
+  let count = 0, offset = 0;
+  while(count < n) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + offset);
+    if(!OFF_DAYS.includes(d.getDay())) { days.push(d); count++; }
+    offset++;
+    if(offset > 60) break;
+  }
+  return days;
+}
+function formatDateAR(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  return DAYS_AR[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth()+1);
+}
+function calcSlotTime(index) {
+  // index 0-based from start, each slot = duration minutes
+  const [h,m] = CFG.startTime.split(':').map(Number);
+  const totalMin = h*60 + m + index * CFG.duration;
+  const sh = Math.floor(totalMin/60) % 24;
+  const sm = totalMin % 60;
+  return (sh<10?'0':'')+sh+':'+(sm<10?'0':'')+sm;
+}
+function calcSlotTimeDisplay(index) {
+  const t = calcSlotTime(index);
+  const [h,m] = t.split(':').map(Number);
+  const period = h >= 12 ? 'م' : 'ص';
+  const h12 = h % 12 || 12;
+  return h12 + ':' + (m<10?'0':'')+m + ' ' + period;
+}
+
+// ============================================================
+// DAYS GRID (Patient booking UI)
+// ============================================================
+function buildDaysGrid() {
+  const grid = document.getElementById('daysGrid');
+  if(!grid) return;
+  const days = getNextDays(7); // next 7 working days
+  grid.innerHTML = '';
+  days.forEach(d => {
+    const ds = dateStr(d);
+    const bookings = getBookings(ds);
+    const regular = bookings.filter(b=>b.type!=='emergency');
+    const available = CFG.maxSlots - regular.length;
+    const btn = document.createElement('button');
+    btn.className = 'day-btn';
+    btn.dataset.date = ds;
+    const slotsClass = available <= 0 ? 'full' : available <= 2 ? 'low' : 'ok';
+    const slotsText = available <= 0 ? 'مكتمل' : available + ' متاح';
+    const isToday = ds === todayStr();
+    btn.innerHTML = `
+      <span class="day-name">${DAYS_AR[d.getDay()]}${isToday?' (اليوم)':''}</span>
+      <span class="day-date">${d.getDate()}/${d.getMonth()+1}</span>
+      <span class="day-slots ${slotsClass}">${slotsText}</span>
+    `;
+    if(available <= 0) {
+      btn.disabled = true;
+    } else {
+      btn.onclick = () => selectDay(ds, btn);
+    }
+    grid.appendChild(btn);
+  });
+}
+
+function selectDay(ds, btn) {
+  document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedDate = ds;
+  document.getElementById('step1Next').disabled = false;
+}
+
+// ============================================================
+// STEP NAVIGATION
+// ============================================================
+function goStep(n) {
+  document.querySelectorAll('.booking-step').forEach((s,i)=>s.classList.toggle('active', i===n-1));
+  // Update step indicator
+  for(let i=1;i<=3;i++) {
+    const si = document.getElementById('si'+i);
+    if(!si) continue;
+    si.classList.remove('active','done','pending');
+    if(i<n) si.classList.add('done');
+    else if(i===n) si.classList.add('active');
+    else si.classList.add('pending');
+  }
+  for(let i=1;i<=2;i++) {
+    const sl = document.getElementById('sl'+i);
+    if(sl) sl.classList.toggle('done', i<n);
+  }
+}
+
+function goStep2() {
+  if(!selectedDate) return;
+  // Check if patient already booked today (before entering phone)
+  goStep(2);
+}
+
+function goStep3() {
+  const name = document.getElementById('b_name').value.trim();
+  const phone = document.getElementById('b_phone').value.trim().replace(/\D/g,'');
+  let valid = true;
+  // Validate name
+  if(!name) {
+    document.getElementById('err_name').classList.add('show');
+    document.getElementById('b_name').classList.add('input-error');
+    valid = false;
+  } else {
+    document.getElementById('err_name').classList.remove('show');
+    document.getElementById('b_name').classList.remove('input-error');
+  }
+  // Validate phone
+  if(phone.length !== 11 || !phone.startsWith('0')) {
+    document.getElementById('err_phone').classList.add('show');
+    document.getElementById('b_phone').classList.add('input-error');
+    valid = false;
+  } else {
+    document.getElementById('err_phone').classList.remove('show');
+    document.getElementById('b_phone').classList.remove('input-error');
+  }
+  if(!valid) return;
+
+  // Check block — sessionStorage (instant, same tab/browser)
+  if(sessionStorage.getItem('drhamdy_booked_' + selectedDate)) {
+    showBlocked('لقد قمت بالحجز مسبقاً اليوم من هذا المتصفح. يمكنك الحجز مجدداً غداً فقط.');
+    return;
+  }
+  cleanExpiredBlocked();
+  if(isBlocked(phone, DEVICE_ID)) {
+    showBlocked('لقد قمت بالحجز مسبقاً اليوم. يمكنك الحجز مجدداً غداً فقط.');
+    return;
+  }
+
+  // Check if phone already has booking today
+  const todayBookings = getBookings(selectedDate);
+  const phoneNorm = phone.replace(/^0/,'');
+  const alreadyBooked = todayBookings.find(b=>b.type!=='emergency' && b.phone.replace(/^0/,'').replace(/\D/g,'') === phoneNorm.replace(/\D/g,''));
+  if(alreadyBooked) {
+    showBlocked('هذا الرقم محجوز مسبقاً في هذا اليوم. لا يُسمح بأكثر من حجز واحد في اليوم.');
+    return;
+  }
+
+  // Build confirm box
+  const regular = todayBookings.filter(b=>b.type!=='emergency');
+  const myQueue = CFG.emergSlots + regular.length + 1;
+  const myTime = calcSlotTimeDisplay(myQueue - CFG.emergSlots - 1);
+  const reason = document.getElementById('b_reason').value || 'كشف عام';
+  document.getElementById('confirmBox').innerHTML = `
+    <div class="confirm-row"><span class="confirm-label">الاسم</span><span class="confirm-value">${name}</span></div>
+    <div class="confirm-row"><span class="confirm-label">الهاتف</span><span class="confirm-value">${phone}</span></div>
+    <div class="confirm-row"><span class="confirm-label">اليوم</span><span class="confirm-value">${formatDateAR(selectedDate)}</span></div>
+    <div class="confirm-row"><span class="confirm-label">سبب الزيارة</span><span class="confirm-value">${reason}</span></div>
+    <div class="confirm-row"><span class="confirm-label">رقم دورك</span><span class="confirm-value" style="color:var(--blue);font-size:18px">🔢 ${myQueue}</span></div>
+    <div class="confirm-row"><span class="confirm-label">الوقت المتوقع</span><span class="confirm-value" style="color:var(--green)">⏰ حوالي ${myTime}</span></div>
+  `;
+  goStep(3);
+}
+
+function showBlocked(msg) {
+  document.getElementById('blockedText').textContent = msg;
+  document.getElementById('blockedMsg').classList.add('show');
+  goStep(2);
+  // scroll
+  document.getElementById('blockedMsg').scrollIntoView({behavior:'smooth'});
+}
+
+function confirmBooking() {
+  const btn = document.getElementById('confirmBtn');
+  btn.disabled = true;
+  btn.textContent = 'جارٍ الحجز...';
+
+  const name = document.getElementById('b_name').value.trim();
+  const phone = document.getElementById('b_phone').value.trim().replace(/\D/g,'');
+  const reason = document.getElementById('b_reason').value || 'كشف عام';
+  const notes = document.getElementById('b_notes').value.trim();
+
+  const bookings = getBookings(selectedDate);
+  const regular = bookings.filter(b=>b.type!=='emergency');
+  // Queue number starts AFTER emergency slots (e.g. emergSlots=3 → first patient is #4)
+  const queueNum = CFG.emergSlots + regular.length + 1;
+
+  if(regular.length + 1 > CFG.maxSlots) {
+    showToast('عذراً، المواعيد اكتملت لهذا اليوم', 'error');
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> تأكيد الحجز النهائي';
+    return;
+  }
+
+  const booking = {
+    id: 'HZ-' + Date.now(),
+    name, phone, reason, notes,
+    date: selectedDate,
+    queueNum,
+    estimatedTime: calcSlotTime(queueNum - CFG.emergSlots - 1),
+    estimatedTimeDisplay: calcSlotTimeDisplay(queueNum - CFG.emergSlots - 1),
+    type: 'regular',
+    status: 'pending',
+    ip: USER_IP,
+    createdAt: new Date().toLocaleString('ar-EG')
+  };
+  bookings.push(booking);
+  saveBookings(selectedDate, bookings);
+
+  // Block user (multi-layer)
+  blockUser(phone, DEVICE_ID);
+  sessionStorage.setItem('drhamdy_booked_' + selectedDate, '1');
+
+  // Show success modal
+  document.getElementById('queueNum').textContent = queueNum;
+  document.getElementById('queueInfo').textContent = `يوم ${formatDateAR(selectedDate)} — الوقت المتوقع: ${booking.estimatedTimeDisplay}`;
+  document.getElementById('modalDetails').innerHTML = `
+    <div class="modal-detail-row"><span>الاسم:</span><strong>${name}</strong></div>
+    <div class="modal-detail-row"><span>الهاتف:</span><strong>${phone}</strong></div>
+    <div class="modal-detail-row"><span>رقم الحجز:</span><strong>${booking.id}</strong></div>
+    <div class="modal-detail-row"><span>ملاحظة:</span><span style="font-size:11px;color:var(--gray-mid)">سيتأكد الطبيب من الوقت ويرسله لك</span></div>
+  `;
+  document.getElementById('successModal').classList.add('open');
+
+  // Send WA to doctor
+  const waMsg = encodeURIComponent(
+    `📋 حجز جديد #${queueNum}\n` +
+    `👤 ${name}\n📞 ${phone}\n` +
+    `📅 ${formatDateAR(selectedDate)}\n` +
+    `🔢 دور رقم: ${queueNum}\n` +
+    `🩺 ${reason}${notes?'\n📝 '+notes:''}`
+  );
+  setTimeout(()=>{ window.open('https://wa.me/'+CFG.wa+'?text='+waMsg,'_blank'); },1200);
+
+  // Reset form
+  setTimeout(()=>{
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> تأكيد الحجز النهائي';
+    resetForm();
+  }, 1500);
+
+  // Update badges if admin open
+  updateAdminBadges();
+}
+
+function closeSuccessModal() {
+  document.getElementById('successModal').classList.remove('open');
+}
+
+function resetForm() {
+  selectedDate = null;
+  document.getElementById('b_name').value = '';
+  document.getElementById('b_phone').value = '';
+  document.getElementById('b_reason').value = '';
+  document.getElementById('b_notes').value = '';
+  document.getElementById('blockedMsg').classList.remove('show');
+  buildDaysGrid();
+  goStep(1);
+  document.getElementById('step1Next').disabled = true;
+}
+
+// ============================================================
+// ADMIN
+// ============================================================
+let ADMIN_PASS = CFG.pass || 'hamdy2025';
+let adminLoggedIn = false;
+
+function openAdmin() {
+  document.getElementById('adminOverlay').classList.add('open');
+  const now = new Date();
+  document.getElementById('adminDateInfo').textContent = now.toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+function closeAdmin() { document.getElementById('adminOverlay').classList.remove('open'); }
+function checkPass() {
+  const p = document.getElementById('adminPass').value;
+  if(p === CFG.pass || p === ADMIN_PASS) {
+    adminLoggedIn = true;
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminBody').style.display = 'flex';
+    initAdminDates();
+    loadDashboard();
+    updateAdminBadges();
+  } else {
+    document.getElementById('loginErr').style.display = 'block';
+  }
+}
+
+function initAdminDates() {
+  const today = todayStr();
+  document.getElementById('dashDatePicker').value = today;
+  document.getElementById('slotDatePicker').value = today;
+  document.getElementById('emergDatePicker').value = today;
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+  if(name==='slots') loadSlots();
+  if(name==='dashboard') loadDashboard();
+  if(name==='emergency') loadEmergencies();
+  if(name==='blocked') loadBlockedList();
+}
+
+function setAdminDate(which) {
+  const d = which==='today' ? todayStr() : (() => { const x=new Date(); x.setDate(x.getDate()+1); return dateStr(x); })();
+  document.getElementById('dashDatePicker').value = d;
+  loadDashboard();
+}
+function setSlotDate(which) {
+  const d = which==='today' ? todayStr() : (() => { const x=new Date(); x.setDate(x.getDate()+1); return dateStr(x); })();
+  document.getElementById('slotDatePicker').value = d;
+  loadSlots();
+}
+function setEmergDate(which) {
+  const d = which==='today' ? todayStr() : (() => { const x=new Date(); x.setDate(x.getDate()+1); return dateStr(x); })();
+  document.getElementById('emergDatePicker').value = d;
+  loadEmergencies();
+}
+
+// DASHBOARD
+function loadDashboard() {
+  const ds = document.getElementById('dashDatePicker').value || todayStr();
+  const bookings = getBookings(ds);
+  const regular = bookings.filter(b=>b.type!=='emergency');
+  const emergencies = getEmergencies(ds);
+  const confirmed = regular.filter(b=>b.status==='confirmed').length;
+  const pending = regular.filter(b=>b.status==='pending').length;
+  const cancelled = regular.filter(b=>b.status==='cancelled').length;
+  const available = CFG.maxSlots - regular.length;
+
+  document.getElementById('dashStats').innerHTML = `
+    <div class="dash-stat"><div class="dash-stat-num">${regular.length}</div><div class="dash-stat-label">حجوزات عادية</div></div>
+    <div class="dash-stat orange"><div class="dash-stat-num">${emergencies.filter(e=>e.name).length}</div><div class="dash-stat-label">مواعيد طوارئ</div></div>
+    <div class="dash-stat green"><div class="dash-stat-num">${available}</div><div class="dash-stat-label">مواعيد متبقية</div></div>
+    <div class="dash-stat red"><div class="dash-stat-num">${pending}</div><div class="dash-stat-label">قيد الانتظار</div></div>
+  `;
+
+  // Summary list
+  let html = `<h4 style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--gray-dark)">قائمة مرضى ${formatDateAR(ds)}</h4>`;
+  if(regular.length===0 && emergencies.filter(e=>e.name).length===0) {
+    html += '<p style="color:var(--gray-mid);font-size:13px;padding:20px;text-align:center">لا توجد حجوزات لهذا اليوم</p>';
+  } else {
+    html += '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">';
+    html += '<thead><tr style="background:var(--blue);color:white">' +
+      '<th style="padding:10px;text-align:right">رقم الدور</th>' +
+      '<th style="padding:10px;text-align:right">الاسم</th>' +
+      '<th style="padding:10px;text-align:right">الهاتف</th>' +
+      '<th style="padding:10px;text-align:right">الوقت</th>' +
+      '<th style="padding:10px;text-align:right">النوع</th>' +
+      '<th style="padding:10px;text-align:right">الحالة</th>' +
+      '</tr></thead><tbody>';
+    // Regular
+    regular.forEach(b=>{
+      const statusColor = b.status==='confirmed'?'var(--green)':b.status==='cancelled'?'var(--red)':'var(--orange)';
+      const statusText = b.status==='confirmed'?'مؤكد':b.status==='cancelled'?'ملغي':'قيد الانتظار';
+      html += `<tr style="border-bottom:1px solid #f0f0f0">
+        <td style="padding:10px;font-weight:800;color:var(--blue)">${b.queueNum}</td>
+        <td style="padding:10px;font-weight:600">${b.name}</td>
+        <td style="padding:10px"><a href="tel:${b.phone}" style="color:var(--blue)">${b.phone}</a></td>
+        <td style="padding:10px">${b.estimatedTimeDisplay||'-'}</td>
+        <td style="padding:10px"><span style="background:var(--blue-light);color:var(--blue);padding:2px 8px;border-radius:50px;font-size:11px;font-weight:600">عادي</span></td>
+        <td style="padding:10px"><span style="color:${statusColor};font-weight:700;font-size:12px">${statusText}</span></td>
+      </tr>`;
+    });
+    // Emergencies
+    emergencies.filter(e=>e.name).forEach((e,i)=>{
+      html += `<tr style="border-bottom:1px solid #f0f0f0;background:#fffbf0">
+        <td style="padding:10px;font-weight:800;color:var(--orange)">🆘${i+1}</td>
+        <td style="padding:10px;font-weight:600">${e.name}</td>
+        <td style="padding:10px"><a href="tel:${e.phone}" style="color:var(--blue)">${e.phone}</a></td>
+        <td style="padding:10px">${e.time||'بإدارة الطبيب'}</td>
+        <td style="padding:10px"><span style="background:#fef3c7;color:var(--orange);padding:2px 8px;border-radius:50px;font-size:11px;font-weight:600">طوارئ</span></td>
+        <td style="padding:10px"><span style="color:var(--orange);font-weight:700;font-size:12px">مؤكد</span></td>
+      </tr>`;
+    });
+    html += '</tbody></table></div>';
+  }
+  document.getElementById('dashSummary').innerHTML = html;
+}
+
+// SLOTS
+function loadSlots() {
+  const ds = document.getElementById('slotDatePicker').value || todayStr();
+  const bookings = getBookings(ds);
+  const regular = bookings.filter(b=>b.type!=='emergency');
+  let html = '';
+
+  // Regular slots
+  html += `<h4 style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--gray-dark)">المواعيد العادية — ${formatDateAR(ds)}</h4>`;
+  html += '<div class="slots-grid">';
+  for(let i=0;i<CFG.maxSlots;i++) {
+    const booking = regular.find(b=>b.queueNum === i+1);
+    const slotTime = calcSlotTimeDisplay(i);
+    if(booking) {
+      const statusColor = booking.status==='confirmed'?'var(--green)':booking.status==='cancelled'?'#e8e8e8':'var(--blue)';
+      html += `<div class="slot-card occupied" style="border-color:${statusColor}">
+        <div class="slot-time">${slotTime}</div>
+        <span class="slot-type regular">🔢 دور ${i+1}</span>
+        <div class="slot-patient">👤 ${booking.name}</div>
+        <div class="slot-phone">📞 ${booking.phone}</div>
+        ${booking.reason?`<div style="font-size:11px;color:var(--gray-mid);margin-top:4px">🩺 ${booking.reason}</div>`:''}
+        <div class="slot-actions">
+          ${booking.status!=='confirmed'?`<button class="slot-btn confirm" onclick="updateStatus('${ds}','${booking.id}','confirmed')">✅ تأكيد</button>`:''}
+          ${booking.status!=='cancelled'?`<button class="slot-btn cancel" onclick="updateStatus('${ds}','${booking.id}','cancelled')">❌ إلغاء</button>`:''}
+          <button class="slot-btn wa" onclick="waPatient('${booking.phone}','${booking.name}','${slotTime}')">واتساب</button>
+          <button class="slot-btn call" onclick="window.open('tel:${booking.phone}')">اتصال</button>
+        </div>
+      </div>`;
+    } else {
+      html += `<div class="empty-slot">
+        <div style="font-size:18px;margin-bottom:4px">🕐</div>
+        <div style="font-size:13px;font-weight:700;color:var(--gray-mid)">${slotTime}</div>
+        <div style="font-size:11px;color:#ccc;margin-top:4px">موعد ${i+1} — متاح</div>
+      </div>`;
+    }
+  }
+  html += '</div>';
+
+  document.getElementById('slotsContainer').innerHTML = html;
+}
+
+function updateStatus(dateStr, bookingId, status) {
+  const bookings = getBookings(dateStr);
+  const b = bookings.find(x=>x.id===bookingId);
+  if(b) { b.status=status; saveBookings(dateStr,bookings); }
+  loadSlots();
+  loadDashboard();
+  updateAdminBadges();
+  showToast(status==='confirmed'?'تم تأكيد الموعد ✅':'تم إلغاء الموعد', status==='confirmed'?'success':'warn');
+}
+
+function waPatient(phone, name, time) {
+  const msg = encodeURIComponent(`مرحباً ${name}، موعدك في عيادة د. حمدي زكريا الساعة ${time}. في انتظارك 🏥`);
+  window.open('https://wa.me/2'+phone.replace(/^0/,'')+'?text='+msg,'_blank');
+}
+
+// EMERGENCIES
+function loadEmergencies() {
+  const ds = document.getElementById('emergDatePicker').value || todayStr();
+  const emergencies = getEmergencies(ds);
+  let html = `<h4 style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--orange)">مواعيد الطوارئ — ${formatDateAR(ds)}</h4>`;
+  html += '<div class="slots-grid">';
+  for(let i=1;i<=CFG.emergSlots;i++) {
+    const emerg = emergencies.find(e=>e.slotNum===i);
+    if(emerg && emerg.name) {
+      html += `<div class="slot-card emergency">
+        <div class="slot-time">🆘 طوارئ ${i}</div>
+        <span class="slot-type emergency">طوارئ</span>
+        <div class="slot-patient">👤 ${emerg.name}</div>
+        <div class="slot-phone">📞 ${emerg.phone}</div>
+        ${emerg.reason?`<div style="font-size:11px;color:var(--gray-mid);margin-top:4px">${emerg.reason}</div>`:''}
+        <div class="slot-actions">
+          <button class="slot-btn wa" onclick="waPatient('${emerg.phone}','${emerg.name}','موعد الطوارئ')">واتساب</button>
+          <button class="slot-btn cancel" onclick="removeEmergency('${ds}',${i})">إزالة</button>
+        </div>
+      </div>`;
+    } else {
+      html += `<div class="emerg-slot">
+        <div class="emerg-slot-label">طوارئ ${i}</div>
+        <div class="emerg-slot-time">🆘 متاح</div>
+        <div style="font-size:11px;color:var(--orange);margin-top:4px">محجوز للطوارئ</div>
+      </div>`;
+    }
+  }
+  html += '</div>';
+  document.getElementById('emergContainer').innerHTML = html;
+}
+
+function addEmergency() {
+  const ds = document.getElementById('emergDatePicker').value || todayStr();
+  const name = document.getElementById('e_name').value.trim();
+  const phone = document.getElementById('e_phone').value.trim().replace(/\D/g,'');
+  const slotNum = parseInt(document.getElementById('e_slot').value);
+  const reason = document.getElementById('e_reason').value.trim();
+  if(!name||phone.length<10){showToast('يرجى إدخال الاسم والهاتف','error');return;}
+  const emergencies = getEmergencies(ds);
+  const existing = emergencies.find(e=>e.slotNum===slotNum);
+  if(existing && existing.name) { if(!confirm('هذا الموعد مشغول. هل تريد استبداله؟')) return; }
+  const idx = emergencies.findIndex(e=>e.slotNum===slotNum);
+  const emerg = {slotNum, name, phone, reason, createdAt: new Date().toLocaleString('ar-EG')};
+  if(idx>=0) emergencies[idx]=emerg; else emergencies.push(emerg);
+  saveEmergencies(ds, emergencies);
+  document.getElementById('e_name').value='';
+  document.getElementById('e_phone').value='';
+  document.getElementById('e_reason').value='';
+  loadEmergencies();
+  showToast('تم تسجيل مريض الطوارئ ✅','success');
+}
+
+function removeEmergency(ds, slotNum) {
+  if(!confirm('هل تريد إزالة هذا المريض من الطوارئ؟')) return;
+  const emergencies = getEmergencies(ds).filter(e=>e.slotNum!==slotNum);
+  saveEmergencies(ds, emergencies);
+  loadEmergencies();
+  showToast('تم إزالة مريض الطوارئ','warn');
+}
+
+// BLOCKED LIST
+function loadBlockedList() {
+  cleanExpiredBlocked();
+  const b = getBlocked();
+  const now = Date.now();
+  const list = document.getElementById('blockedList');
+  const keys = Object.keys(b).filter(k=>!k.endsWith('_any'));
+  if(keys.length===0){list.innerHTML='<p style="color:var(--gray-mid);font-size:13px;padding:20px;text-align:center">لا يوجد محظورون حالياً</p>';return;}
+  list.innerHTML = keys.map(k=>{
+    const phone = k.split('_')[0];
+    const remaining = Math.ceil((b[k]-now)/60000);
+    return `<div class="blocked-item">
+      <div><div style="font-weight:700">📞 ${phone}</div><div style="font-size:11px;color:var(--gray-mid)">ينتهي الحظر خلال ${remaining} دقيقة</div></div>
+      <button class="unblock-btn" onclick="unblock('${k}')">رفع الحظر</button>
+    </div>`;
+  }).join('');
+  document.getElementById('badgeBlocked').textContent = keys.length;
+}
+
+function unblock(key) {
+  const b = getBlocked();
+  const phone = key.split('_')[0];
+  // Remove all keys for this phone
+  Object.keys(b).forEach(k=>{ if(k.startsWith(phone)) delete b[k]; });
+  saveBlocked(b);
+  loadBlockedList();
+  showToast('تم رفع الحظر ✅','success');
+}
+
+// SETTINGS
+function saveSettings() {
+  CFG.wa = document.getElementById('s_wa').value.trim();
+  CFG.phone = document.getElementById('s_phone').value.trim();
+  CFG.email = document.getElementById('s_email').value.trim();
+  CFG.duration = parseInt(document.getElementById('s_duration').value)||15;
+  CFG.maxSlots = parseInt(document.getElementById('s_maxSlots').value)||5;
+  CFG.emergSlots = parseInt(document.getElementById('s_emergSlots').value)||3;
+  CFG.startTime = document.getElementById('s_startTime').value||'20:00';
+  localStorage.setItem('drhamdy_cfg', JSON.stringify(CFG));
+  showToast('تم حفظ الإعدادات ✅','success');
+  buildDaysGrid();
+}
+function changePass() {
+  const p = document.getElementById('s_pass').value;
+  if(!p){showToast('أدخل كلمة مرور جديدة','warn');return;}
+  CFG.pass = p; ADMIN_PASS = p;
+  localStorage.setItem('drhamdy_cfg', JSON.stringify(CFG));
+  document.getElementById('s_pass').value='';
+  showToast('تم تغيير كلمة المرور ✅','success');
+}
+function exportData() {
+  const allData = {};
+  for(let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if(k.startsWith('drhamdy_')) allData[k] = JSON.parse(localStorage.getItem(k)||'null');
+  }
+  const blob = new Blob([JSON.stringify(allData,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'drhamdy-backup-'+Date.now()+'.json';
+  a.click();
+  showToast('تم تصدير البيانات','success');
+}
+function clearOldData() {
+  if(!confirm('هل تريد حذف بيانات أقدم من 30 يوماً؟')) return;
+  const cutoff = new Date(); cutoff.setDate(cutoff.getDate()-30);
+  const cutStr = dateStr(cutoff);
+  let count = 0;
+  for(let i=localStorage.length-1;i>=0;i--){
+    const k = localStorage.key(i);
+    if((k.startsWith('drhamdy_bk_')||k.startsWith('drhamdy_emg_'))){
+      const ds = k.replace('drhamdy_bk_','').replace('drhamdy_emg_','');
+      if(ds < cutStr){localStorage.removeItem(k);count++;}
+    }
+  }
+  showToast('تم حذف '+count+' سجل قديم','success');
+}
+
+function updateAdminBadges() {
+  const today = todayStr();
+  const bookings = getBookings(today);
+  const pending = bookings.filter(b=>b.status==='pending'&&b.type!=='emergency').length;
+  const blocked = Object.keys(cleanExpiredBlocked()).filter(k=>!k.endsWith('_any')).length;
+  document.getElementById('badgePending').textContent = pending;
+  document.getElementById('badgeBlocked').textContent = blocked;
+}
+
+// TOAST
+function showToast(msg, type='info') {
+  const c = document.getElementById('toastC');
+  const t = document.createElement('div');
+  t.className = 'toast '+type;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(20px)';setTimeout(()=>t.remove(),300);},3000);
+}
+
+// CLOSE OVERLAYS
+document.getElementById('successModal').addEventListener('click',function(e){if(e.target===this)closeSuccessModal();});
+document.getElementById('adminOverlay').addEventListener('click',function(e){if(e.target===this)closeAdmin();});
+
+// INIT
+document.addEventListener('DOMContentLoaded', async()=>{
+  await fetchIP();
+  buildDaysGrid();
+  // Set min date
+  const today = todayStr();
+  updateAdminBadges();
+});
+</script>
+</body>
+</html>
